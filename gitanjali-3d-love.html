@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GITANJALI - The Universe Queen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+  font-family: 'Poppins', sans-serif;
+  color:white;
+  text-align:center;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+}
+
+h1{
+  font-size:60px;
+  margin-top:120px;
+  background: linear-gradient(90deg,#ff00cc,#3333ff);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 20px #ff00cc;}
+  to{ text-shadow:0 0 40px #3333ff;}
+}
+
+.typing{
+  font-size:25px;
+  margin-top:20px;
+  border-right:3px solid white;
+  width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  animation: typing 5s steps(40,end) forwards;
+}
+
+@keyframes typing{
+  from{width:0}
+  to{width:100%}
+}
+
+button{
+  padding:15px 30px;
+  margin-top:40px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff00cc,#3333ff);
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 GITANJALI 🔥</h1>
+
+<div class="typing">
+You are not just a girl... You are my whole universe 🌌💖
+</div>
+
+<button onclick="playMusic()">ENTER THE LOVE WORLD 💎</button>
+
+<audio id="music">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<canvas id="canvas"></canvas>
+
+<script>
+// Music
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+// Fire particle effect
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*3,
+    speed:Math.random()*2
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(255,0,150,0.8)";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+    p.y+=p.speed;
+    if(p.y>canvas.height){p.y=0;}
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+  </html>
